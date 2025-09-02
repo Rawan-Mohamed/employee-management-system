@@ -1,0 +1,489 @@
+/* Enhanced Global Styles */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import './dark-theme.css';
+@import './table.css';
+
+:root {
+  /* Colors */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-tertiary: #f1f2f4;
+  --text-primary: #1a1b1e;
+  --text-secondary: #6b7280;
+  --text-muted: #94a3b8;
+  --border-color: #e5e7eb;
+  --primary-color: #6366f1;
+  --primary-hover: #818cf8;
+  --primary-color-rgb: 99, 102, 241;
+  --danger-color: #ef4444;
+  --bg-hover: rgba(0, 0, 0, 0.05);
+  
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  
+  /* Borders */
+  --border-radius: 0.5rem;
+  --border-width: 1px;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  
+  /* Transitions */
+  --transition-normal: 0.3s ease;
+  
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  
+  /* Element Plus Variables */
+  --el-bg-color: var(--bg-primary);
+  --el-bg-color-overlay: var(--bg-secondary);
+  --el-text-color-primary: var(--text-primary);
+  --el-border-color: var(--border-color);
+  --el-input-bg-color: var(--bg-secondary);
+}
+
+/* Element Plus Base Overrides */
+.el-input__wrapper {
+  background-color: var(--el-input-bg-color) !important;
+  border-radius: var(--border-radius) !important;
+  box-shadow: var(--shadow-sm) !important;
+  border: 2px solid var(--border-color) !important;
+  transition: all var(--transition-normal) !important;
+}
+
+.el-input__wrapper:hover {
+  border-color: var(--primary-color) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.el-input__wrapper.is-focus {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1) !important;
+}
+
+.el-input__inner {
+  background-color: transparent !important;
+  color: var(--text-primary) !important;
+}
+
+.el-input__inner::placeholder {
+  color: var(--text-muted) !important;
+}
+
+/* Buttons */
+.el-button {
+  border-radius: var(--border-radius) !important;
+  font-weight: 600 !important;
+  transition: all var(--transition-normal) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.el-button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.el-button--primary {
+  background: var(--gradient-primary) !important;
+  border: none !important;
+  color: white !important;
+}
+
+.el-button--primary:hover {
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* Tables */
+.el-table {
+  border-radius: var(--border-radius) !important;
+  overflow: hidden !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.el-table th {
+  background: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+.el-table td {
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+/* Dialogs */
+.el-dialog {
+  border-radius: var(--border-radius) !important;
+  box-shadow: var(--shadow-xl) !important;
+  background: var(--bg-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.el-dialog__header {
+  background: var(--bg-secondary) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  border-radius: var(--border-radius) var(--border-radius) 0 0 !important;
+  padding: 1.5rem !important;
+}
+
+.el-dialog__title {
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+  font-size: 1.25rem !important;
+}
+
+.el-dialog__body {
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  padding: 2rem !important;
+}
+
+.el-dialog__footer {
+  background: var(--bg-secondary) !important;
+  border-top: 1px solid var(--border-color) !important;
+  border-radius: 0 0 var(--border-radius) var(--border-radius) !important;
+  padding: 1.5rem !important;
+}
+
+/* Form Elements in Dialogs */
+.el-dialog .el-form-item__label {
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+  margin-bottom: 0.5rem !important;
+  display: block !important;
+}
+
+.el-dialog .el-form-item__error {
+  color: var(--danger-color) !important;
+}
+
+.el-dialog .el-input__wrapper,
+.el-dialog .el-textarea__wrapper {
+  background: var(--bg-primary) !important;
+  border: 2px solid var(--border-color) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-sm) !important;
+  transition: all 0.3s ease !important;
+}
+
+.el-dialog .el-input__wrapper:hover,
+.el-dialog .el-textarea__wrapper:hover {
+  border-color: var(--primary-color) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.el-dialog .el-input__wrapper.is-focus,
+.el-dialog .el-textarea__wrapper.is-focus {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1) !important;
+}
+
+.el-dialog .el-input__inner,
+.el-dialog .el-textarea__inner {
+  color: var(--text-primary) !important;
+  background: transparent !important;
+}
+
+.el-dialog .el-input__inner::placeholder,
+.el-dialog .el-textarea__inner::placeholder {
+  color: var(--text-muted) !important;
+}
+
+/* Select Dropdowns */
+.el-dialog .el-select__wrapper {
+  background: var(--bg-primary) !important;
+  border: 2px solid var(--border-color) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.el-dialog .el-select__wrapper:hover {
+  border-color: var(--primary-color) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.el-dialog .el-select__wrapper.is-focus {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1) !important;
+}
+
+.el-select__popper,
+.el-popper.is-light {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.el-select-dropdown__item {
+  color: var(--text-primary) !important;
+}
+
+.el-select-dropdown__item.hover,
+.el-select-dropdown__item:hover {
+  background: var(--bg-hover) !important;
+}
+
+.el-popper__arrow::before {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+/* Radio Buttons */
+.el-radio__label {
+  color: var(--text-primary) !important;
+  font-weight: 500 !important;
+}
+
+.el-radio__input.is-checked .el-radio__inner {
+  border-color: var(--primary-color) !important;
+  background: var(--primary-color) !important;
+}
+
+.el-radio__input.is-checked + .el-radio__label {
+  color: var(--primary-color) !important;
+}
+
+/* Textarea */
+.el-textarea__inner {
+  border-radius: var(--border-radius) !important;
+  box-shadow: var(--shadow-sm) !important;
+  border: 2px solid var(--border-color) !important;
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  transition: all var(--transition-normal) !important;
+}
+
+.el-textarea__inner:hover {
+  border-color: var(--primary-color) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.el-textarea__inner:focus {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1) !important;
+}
+
+.el-textarea__inner::placeholder {
+  color: var(--text-muted) !important;
+}
+
+/* Cards */
+.el-card {
+  border-radius: var(--border-radius) !important;
+  box-shadow: var(--shadow-md) !important;
+  border: 1px solid var(--border-color) !important;
+  background: var(--bg-primary) !important;
+}
+
+.el-card__header {
+  background: var(--bg-secondary) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+}
+
+.el-card__body {
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Language Button */
+.lang-button {
+  background: transparent !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 25px !important;
+  padding: 0.75rem 1.5rem !important;
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+  transition: all 0.3s ease !important;
+}
+
+.lang-button:hover {
+  background: var(--bg-secondary) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+/* Dark Theme Dialog Overrides - Higher Specificity */
+.dark-mode .el-dialog {
+  background: var(--bg-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--shadow-xl) !important;
+}
+
+.dark-mode .el-dialog__header {
+  background: var(--bg-secondary) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+.dark-mode .el-dialog__title {
+  color: var(--text-primary) !important;
+}
+
+.dark-mode .el-dialog__body {
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+.dark-mode .el-dialog__footer {
+  background: var(--bg-secondary) !important;
+  border-top: 1px solid var(--border-color) !important;
+}
+
+.dark-mode .el-dialog .el-input__wrapper {
+  background: var(--bg-primary) !important;
+  border: 2px solid var(--border-color) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.dark-mode .el-dialog .el-input__inner {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+}
+
+.dark-mode .el-dialog .el-input__inner::placeholder {
+  color: var(--text-muted) !important;
+}
+
+.dark-mode .el-dialog .el-form-item__label {
+  color: var(--text-primary) !important;
+}
+
+.dark-mode .el-dialog .el-textarea__inner {
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  border: 2px solid var(--border-color) !important;
+}
+
+.dark-mode .el-dialog .el-textarea__inner::placeholder {
+  color: var(--text-muted) !important;
+}
+
+.dark-mode .el-dialog .el-select__wrapper {
+  background: var(--bg-primary) !important;
+  border: 2px solid var(--border-color) !important;
+}
+
+.dark-mode .el-dialog .el-select__popper {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+.dark-mode .el-dialog .el-select-dropdown__item {
+  color: var(--text-primary) !important;
+}
+
+.dark-mode .el-dialog .el-select-dropdown__item:hover {
+  background: var(--bg-hover) !important;
+}
+
+.dark-mode .el-dialog .el-radio__label {
+  color: var(--text-primary) !important;
+}
+
+.dark-mode .el-dialog .el-button--default {
+  background: transparent !important;
+  border: 2px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.dark-mode .el-dialog .el-button--default:hover {
+  background: var(--bg-secondary) !important;
+  border-color: var(--primary-color) !important;
+}
+
+.dark-mode .el-dialog .el-button--primary {
+  background: var(--gradient-primary) !important;
+  border: none !important;
+  color: white !important;
+}
+
+/* Login Form Specific Styles */
+.login-container .login-form .el-input__wrapper,
+.login-form .el-input__wrapper {
+  background: white !important;
+  border: 2px solid #e2e8f0 !important;
+}
+
+.login-container .login-form .el-input__inner,
+.login-form .el-input__inner {
+  background: white !important;
+  color: #333 !important;
+}
+
+.login-container .login-form .el-input__inner::placeholder,
+.login-form .el-input__inner::placeholder {
+  color: #999 !important;
+}
+
+.login-container .login-form .el-input__prefix,
+.login-form .el-input__prefix,
+.login-container .login-form .el-input__suffix,
+.login-form .el-input__suffix {
+  color: #666 !important;
+}
+
+/* Responsive Table Improvements */
+@media (max-width: 768px) {
+  .el-table {
+    overflow-x: auto;
+  }
+  
+  .el-table .el-table__header-wrapper,
+  .el-table .el-table__body-wrapper {
+    overflow-x: auto;
+  }
+  
+  .el-table th,
+  .el-table td {
+    white-space: nowrap;
+    min-width: 80px;
+  }
+  
+  .el-table .el-table__cell {
+    padding: 8px 4px;
+  }
+  
+  .el-table .el-button {
+    padding: 4px 8px;
+    font-size: 0.8rem;
+  }
+  
+  .el-table .el-button + .el-button {
+    margin-left: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .el-table {
+    font-size: 0.8rem;
+  }
+  
+  .el-table th,
+  .el-table td {
+    min-width: 60px;
+  }
+  
+  .el-table .el-table__cell {
+    padding: 6px 2px;
+  }
+  
+  .el-table .el-button {
+    padding: 3px 6px;
+    font-size: 0.7rem;
+  }
+  
+  .el-table .el-button + .el-button {
+    margin-left: 2px;
+  }
+}

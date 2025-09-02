@@ -1,0 +1,139 @@
+/* Dark Theme Variables */
+[data-theme="dark"] {
+  /* Colors */
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-tertiary: #334155;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-color: #475569;
+  --primary-color: #818cf8;
+  --primary-hover: #a5b4fc;
+  --danger-color: #f87171;
+  --bg-hover: rgba(255, 255, 255, 0.1);
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.25);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.5), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  
+  /* Element Plus Variables */
+  --el-bg-color: var(--bg-primary);
+  --el-bg-color-overlay: var(--bg-secondary);
+  --el-text-color-primary: var(--text-primary);
+  --el-border-color: var(--border-color);
+  --el-input-bg-color: var(--bg-secondary);
+}
+
+/* Dark Mode Specific Styles */
+[data-theme="dark"] .el-button {
+  background: var(--bg-secondary) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .el-button:hover {
+  background: var(--bg-tertiary) !important;
+  border-color: var(--primary-color) !important;
+}
+
+[data-theme="dark"] .el-button--primary {
+  background: var(--gradient-primary) !important;
+  border: none !important;
+  color: white !important;
+}
+
+[data-theme="dark"] .el-input__wrapper {
+  background: var(--bg-secondary) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .el-input__inner {
+  color: var(--text-primary) !important;
+  background: transparent !important;
+}
+
+[data-theme="dark"] .el-input__inner::placeholder {
+  color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] .el-table th {
+  background: var(--bg-tertiary) !important;
+  color: var(--text-primary) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+[data-theme="dark"] .el-table td {
+  background: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+[data-theme="dark"] .el-table--striped .el-table__body tr.el-table__row--striped td {
+  background: var(--bg-tertiary) !important;
+}
+
+[data-theme="dark"] .el-table--enable-row-hover .el-table__body tr:hover > td {
+  background: var(--bg-tertiary) !important;
+}
+
+[data-theme="dark"] .el-select .el-input__wrapper {
+  background: var(--bg-secondary) !important;
+}
+
+[data-theme="dark"] .el-select-dropdown {
+  background: var(--bg-secondary) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .el-select-dropdown__item {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .el-select-dropdown__item:hover {
+  background: var(--bg-tertiary) !important;
+}
+
+[data-theme="dark"] .el-select-dropdown__item.selected {
+  background: var(--primary-color) !important;
+  color: white !important;
+}
+
+[data-theme="dark"] .el-radio__label {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .el-radio__input.is-checked .el-radio__inner {
+  border-color: var(--primary-color) !important;
+  background: var(--primary-color) !important;
+}
+
+[data-theme="dark"] .el-radio__input.is-checked + .el-radio__label {
+  color: var(--primary-color) !important;
+}
+
+[data-theme="dark"] .el-textarea__inner {
+  background: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* Form Validation */
+[data-theme="dark"] .el-form-item__error {
+  color: var(--danger-color) !important;
+}
+
+[data-theme="dark"] .el-form-item.is-error .el-input__wrapper {
+  border-color: var(--danger-color) !important;
+}
+
+[data-theme="dark"] .el-form-item.is-required .el-form-item__label::before {
+  color: var(--danger-color) !important;
+}
+
+/* Overlay */
+[data-theme="dark"] .el-overlay {
+  background-color: rgba(0, 0, 0, 0.7) !important;
+}

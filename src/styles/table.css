@@ -1,0 +1,17 @@
+/* Table specific styles */
+[dir="rtl"] .el-table th {
+  text-align: right !important;
+}
+
+[dir="ltr"] .el-table th {
+  text-align: left !important;
+}
+
+/* Ensure consistent cell alignment */
+[dir="rtl"] .el-table td {
+  text-align: right !important;
+}
+
+[dir="ltr"] .el-table td {
+  text-align: left !important;
+}

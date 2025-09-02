@@ -1,0 +1,441 @@
+import { computed } from 'vue'
+import { useSettingsStore } from '../stores/settings'
+
+const translations = {
+  en: {
+    app: {
+      title: 'Employee Management System',
+      subtitle: 'Manage your workforce efficiently'
+    },
+    companies: {
+      management: 'Company Management',
+      addCompany: 'Add Company',
+      editCompany: 'Edit Company',
+      viewCompany: 'View Company',
+      search: 'Search companies...',
+      status: 'Status',
+      industry: 'Industry',
+      name: 'Company Name',
+      code: 'Company Code',
+      address: 'Address',
+      phone: 'Phone',
+      email: 'Email',
+      description: 'Description',
+      enterCompanyName: 'Enter company name',
+      enterCompanyCode: 'Enter company code',
+      selectIndustry: 'Select industry',
+      enterCompanyAddress: 'Enter company address',
+      enterPhoneNumber: 'Enter phone number',
+      enterEmail: 'Enter email address',
+      enterCompanyDescription: 'Enter company description',
+      industries: {
+        IT: 'Information Technology',
+        Finance: 'Financial Services',
+        Manufacturing: 'Manufacturing',
+        Retail: 'Retail',
+        Healthcare: 'Healthcare'
+      },
+      active: 'Active',
+      inactive: 'Inactive',
+      export: 'Export',
+      import: 'Import',
+      bulkImport: 'Bulk Import',
+      createdFrom: 'Created from',
+      createdTo: 'Created to',
+      view: 'View',
+      edit: 'Edit',
+      delete: 'Delete',
+      cancel: 'Cancel',
+      add: 'Add',
+      update: 'Update',
+      deleteConfirm: 'Are you sure you want to delete {name}?',
+      deleteWarning: 'This action cannot be undone',
+      deleteSuccess: 'Company deleted successfully',
+      addSuccess: 'Company added successfully',
+      updateSuccess: 'Company updated successfully',
+      nameRequired: 'Company name is required',
+      nameMinLength: 'Company name must be at least 2 characters',
+      codeRequired: 'Company code is required',
+      codeFormat: 'Company code must contain only letters and numbers',
+      industryRequired: 'Industry is required',
+      emailRequired: 'Email is required',
+      emailFormat: 'Please enter a valid email address',
+      importSuccess: 'Companies imported successfully',
+      importError: 'Error importing companies',
+      dropFileHere: 'Drop file here or',
+      clickToUpload: 'click to upload',
+      uploadTip: 'Only CSV and Excel files are supported',
+      downloadTemplate: 'Download Template',
+      processImport: 'Process Import',
+      table: {
+        name: 'Company Name',
+        code: 'Company Code',
+        industry: 'Industry',
+        employees: 'Employees',
+        status: 'Status',
+        createdAt: 'Created At',
+        actions: 'Actions'
+      }
+    },
+    employees: {
+      management: 'Employee Management',
+      addEmployee: 'Add New Employee',
+      editEmployee: 'Edit Employee',
+      viewEmployee: 'View Employee',
+      search: 'Search employees...',
+      department: 'Department',
+      role: 'Role',
+      status: 'Status',
+      hireDate: 'Hire Date',
+      salary: 'Salary',
+      actions: 'Actions',
+      departments: {
+        development: 'Development',
+        marketing: 'Marketing',
+        hr: 'Human Resources',
+        finance: 'Finance'
+      },
+      roles: {
+        employee: 'Employee',
+        manager: 'Manager',
+        executive: 'Executive'
+      },
+      statuses: {
+        active: 'Active',
+        inactive: 'Inactive',
+        on_leave: 'On Leave'
+      },
+      personalInfo: 'Personal Information',
+      roleDepartment: 'Role & Department',
+      permissions: 'Permissions',
+      firstName: 'First Name',
+      lastName: 'Last Name',
+      email: 'Email',
+      phone: 'Phone',
+      avatar: 'Profile Picture',
+      birthDate: 'Birth Date',
+      hireDateFrom: 'Hire Date From',
+      hireDateTo: 'Hire Date To',
+      directReports: 'Direct Reports',
+      availablePermissions: 'Available Permissions',
+      grantedPermissions: 'Granted Permissions',
+      dragPermissionsHere: 'Drag permissions here',
+      previous: 'Previous',
+      next: 'Next',
+      addEmployee: 'Add Employee',
+      employeeDetails: 'Employee Details',
+      employeeTimeline: 'Employee Timeline',
+      bulkImport: 'Bulk Import',
+      exportExcel: 'Export Excel',
+      downloadTemplate: 'Download Template',
+      processImport: 'Process Import',
+      dragFileHere: 'Drag file here or',
+      clickToUpload: 'click to upload',
+      uploadTip: 'Only Excel and CSV files are supported',
+      deleteConfirm: 'Are you sure you want to delete employee "{name}"?',
+      deleteWarning: 'This action cannot be undone',
+      deleteSuccess: 'Employee deleted successfully',
+      addSuccess: 'Employee added successfully',
+      updateSuccess: 'Employee updated successfully',
+      exportSuccess: 'Data exported successfully',
+      importSuccess: 'Data imported successfully',
+      templateDownloaded: 'Template downloaded successfully',
+      imageFormatError: 'Image must be JPG or PNG format!',
+      imageSizeError: 'Image size must be less than 2MB!',
+      saveError: 'Error occurred while saving data',
+      table: {
+        employee: 'Employee',
+        department: 'Department',
+        role: 'Role',
+        hireDate: 'Hire Date',
+        salary: 'Salary',
+        status: 'Status',
+        actions: 'Actions'
+      }
+    }
+  },
+  ar: {
+    app: {
+      title: 'نظام إدارة الموظفين',
+      subtitle: 'أدر قوتك العاملة بكفاءة'
+    },
+    companies: {
+      management: 'إدارة الشركات',
+      addCompany: 'إضافة شركة',
+      editCompany: 'تعديل الشركة',
+      viewCompany: 'عرض الشركة',
+      search: 'البحث في الشركات...',
+      status: 'الحالة',
+      industry: 'الصناعة',
+      name: 'اسم الشركة',
+      code: 'رمز الشركة',
+      address: 'العنوان',
+      phone: 'الهاتف',
+      email: 'البريد الإلكتروني',
+      description: 'الوصف',
+      enterCompanyName: 'أدخل اسم الشركة',
+      enterCompanyCode: 'أدخل رمز الشركة',
+      selectIndustry: 'اختر الصناعة',
+      enterCompanyAddress: 'أدخل عنوان الشركة',
+      enterPhoneNumber: 'أدخل رقم الهاتف',
+      enterEmail: 'أدخل البريد الإلكتروني',
+      enterCompanyDescription: 'أدخل وصف الشركة',
+      industries: {
+        IT: 'تقنية المعلومات',
+        Finance: 'الخدمات المالية',
+        Manufacturing: 'التصنيع',
+        Retail: 'التجزئة',
+        Healthcare: 'الرعاية الصحية'
+      },
+      active: 'نشطة',
+      inactive: 'غير نشطة',
+      export: 'تصدير',
+      import: 'استيراد',
+      bulkImport: 'استيراد جماعي',
+      createdFrom: 'تاريخ الإنشاء من',
+      createdTo: 'تاريخ الإنشاء إلى',
+      view: 'عرض',
+      edit: 'تعديل',
+      delete: 'حذف',
+      cancel: 'إلغاء',
+      add: 'إضافة',
+      update: 'تحديث',
+      deleteConfirm: 'هل أنت متأكد من حذف {name}؟',
+      deleteWarning: 'لا يمكن التراجع عن هذا الإجراء',
+      deleteSuccess: 'تم حذف الشركة بنجاح',
+      addSuccess: 'تم إضافة الشركة بنجاح',
+      updateSuccess: 'تم تحديث الشركة بنجاح',
+      nameRequired: 'اسم الشركة مطلوب',
+      nameMinLength: 'اسم الشركة يجب أن يكون حرفين على الأقل',
+      codeRequired: 'رمز الشركة مطلوب',
+      codeFormat: 'رمز الشركة يجب أن يحتوي على أحرف وأرقام فقط',
+      industryRequired: 'الصناعة مطلوبة',
+      emailRequired: 'البريد الإلكتروني مطلوب',
+      emailFormat: 'يرجى إدخال بريد إلكتروني صحيح',
+      importSuccess: 'تم استيراد الشركات بنجاح',
+      importError: 'خطأ في استيراد الشركات',
+      dropFileHere: 'اسحب الملف هنا أو',
+      clickToUpload: 'انقر للرفع',
+      uploadTip: 'يدعم ملفات CSV و Excel فقط',
+      downloadTemplate: 'تحميل القالب',
+      processImport: 'معالجة الاستيراد',
+      table: {
+        name: 'اسم الشركة',
+        code: 'رمز الشركة',
+        industry: 'الصناعة',
+        employees: 'الموظفين',
+        status: 'الحالة',
+        createdAt: 'تاريخ الإنشاء',
+        actions: 'الإجراءات'
+      }
+    },
+    common: {
+      delete: 'Delete',
+      cancel: 'Cancel',
+      save: 'Save',
+      edit: 'Edit',
+      view: 'View',
+      add: 'Add',
+      update: 'Update',
+      search: 'Search',
+      filter: 'Filter',
+      export: 'Export',
+      import: 'Import',
+      to: 'to'
+    }
+  },
+  ar: {
+    app: {
+      title: 'نظام إدارة الموظفين',
+      subtitle: 'أدر قوتك العاملة بكفاءة'
+    },
+    companies: {
+      management: 'إدارة الشركات',
+      addCompany: 'إضافة شركة',
+      editCompany: 'تعديل الشركة',
+      viewCompany: 'عرض الشركة',
+      search: 'البحث في الشركات...',
+      status: 'الحالة',
+      industry: 'الصناعة',
+      name: 'اسم الشركة',
+      code: 'رمز الشركة',
+      address: 'العنوان',
+      phone: 'الهاتف',
+      email: 'البريد الإلكتروني',
+      description: 'الوصف',
+      enterCompanyName: 'أدخل اسم الشركة',
+      enterCompanyCode: 'أدخل رمز الشركة',
+      selectIndustry: 'اختر الصناعة',
+      enterCompanyAddress: 'أدخل عنوان الشركة',
+      enterPhoneNumber: 'أدخل رقم الهاتف',
+      enterEmail: 'أدخل البريد الإلكتروني',
+      enterCompanyDescription: 'أدخل وصف الشركة',
+      industries: {
+        IT: 'تقنية المعلومات',
+        Finance: 'الخدمات المالية',
+        Manufacturing: 'التصنيع',
+        Retail: 'التجزئة',
+        Healthcare: 'الرعاية الصحية'
+      },
+      active: 'نشطة',
+      inactive: 'غير نشطة',
+      export: 'تصدير',
+      import: 'استيراد',
+      bulkImport: 'استيراد جماعي',
+      createdFrom: 'تاريخ الإنشاء من',
+      createdTo: 'تاريخ الإنشاء إلى',
+      view: 'عرض',
+      edit: 'تعديل',
+      delete: 'حذف',
+      cancel: 'إلغاء',
+      add: 'إضافة',
+      update: 'تحديث',
+      deleteConfirm: 'هل أنت متأكد من حذف {name}؟',
+      deleteWarning: 'لا يمكن التراجع عن هذا الإجراء',
+      deleteSuccess: 'تم حذف الشركة بنجاح',
+      addSuccess: 'تم إضافة الشركة بنجاح',
+      updateSuccess: 'تم تحديث الشركة بنجاح',
+      nameRequired: 'اسم الشركة مطلوب',
+      nameMinLength: 'اسم الشركة يجب أن يكون حرفين على الأقل',
+      codeRequired: 'رمز الشركة مطلوب',
+      codeFormat: 'رمز الشركة يجب أن يحتوي على أحرف وأرقام فقط',
+      industryRequired: 'الصناعة مطلوبة',
+      emailRequired: 'البريد الإلكتروني مطلوب',
+      emailFormat: 'يرجى إدخال بريد إلكتروني صحيح',
+      importSuccess: 'تم استيراد الشركات بنجاح',
+      importError: 'خطأ في استيراد الشركات',
+      dropFileHere: 'اسحب الملف هنا أو',
+      clickToUpload: 'انقر للرفع',
+      uploadTip: 'يدعم ملفات CSV و Excel فقط',
+      downloadTemplate: 'تحميل القالب',
+      processImport: 'معالجة الاستيراد',
+      table: {
+        name: 'اسم الشركة',
+        code: 'رمز الشركة',
+        industry: 'الصناعة',
+        employees: 'الموظفين',
+        status: 'الحالة',
+        createdAt: 'تاريخ الإنشاء',
+        actions: 'الإجراءات'
+      }
+    },
+    employees: {
+      management: 'إدارة الموظفين',
+      addEmployee: 'إضافة موظف جديد',
+      editEmployee: 'تعديل الموظف',
+      viewEmployee: 'عرض الموظف',
+      search: 'البحث في الموظفين...',
+      department: 'القسم',
+      role: 'الدور',
+      status: 'الحالة',
+      hireDate: 'تاريخ التعيين',
+      salary: 'الراتب',
+      actions: 'الإجراءات',
+      departments: {
+        development: 'التطوير',
+        marketing: 'التسويق',
+        hr: 'الموارد البشرية',
+        finance: 'المالية'
+      },
+      roles: {
+        employee: 'موظف',
+        manager: 'مدير',
+        executive: 'مدير تنفيذي'
+      },
+      statuses: {
+        active: 'نشط',
+        inactive: 'غير نشط',
+        on_leave: 'إجازة'
+      },
+      personalInfo: 'المعلومات الشخصية',
+      roleDepartment: 'الدور والقسم',
+      permissions: 'الصلاحيات',
+      firstName: 'الاسم الأول',
+      lastName: 'اسم العائلة',
+      email: 'البريد الإلكتروني',
+      phone: 'رقم الهاتف',
+      avatar: 'الصورة الشخصية',
+      birthDate: 'تاريخ الميلاد',
+      hireDateFrom: 'تاريخ التعيين من',
+      hireDateTo: 'تاريخ التعيين إلى',
+      directReports: 'عدد التقارير المباشرة',
+      availablePermissions: 'الصلاحيات المتاحة',
+      grantedPermissions: 'الصلاحيات الممنوحة',
+      dragPermissionsHere: 'اسحب الصلاحيات هنا',
+      previous: 'السابق',
+      next: 'التالي',
+      addEmployee: 'إضافة الموظف',
+      employeeDetails: 'تفاصيل الموظف',
+      employeeTimeline: 'الجدول الزمني للموظف',
+      bulkImport: 'استيراد جماعي',
+      exportExcel: 'تصدير Excel',
+      downloadTemplate: 'تحميل القالب',
+      processImport: 'معالجة الاستيراد',
+      dragFileHere: 'اسحب الملف هنا أو',
+      clickToUpload: 'اضغط للاختيار',
+      uploadTip: 'يدعم ملفات Excel و CSV فقط',
+      deleteConfirm: 'هل أنت متأكد من حذف الموظف "{name}"؟',
+      deleteWarning: 'لا يمكن التراجع عن هذا الإجراء',
+      deleteSuccess: 'تم حذف الموظف بنجاح',
+      addSuccess: 'تم إضافة الموظف بنجاح',
+      updateSuccess: 'تم تحديث الموظف بنجاح',
+      exportSuccess: 'تم تصدير البيانات بنجاح',
+      importSuccess: 'تم استيراد البيانات بنجاح',
+      templateDownloaded: 'تم تحميل القالب بنجاح',
+      imageFormatError: 'يجب أن تكون الصورة بصيغة JPG أو PNG!',
+      imageSizeError: 'حجم الصورة يجب أن يكون أقل من 2MB!',
+      saveError: 'حدث خطأ أثناء حفظ البيانات',
+      table: {
+        employee: 'الموظف',
+        department: 'القسم',
+        role: 'الدور',
+        hireDate: 'تاريخ التعيين',
+        salary: 'الراتب',
+        status: 'الحالة',
+        actions: 'الإجراءات'
+      }
+    },
+    common: {
+      delete: 'حذف',
+      cancel: 'إلغاء',
+      save: 'حفظ',
+      edit: 'تعديل',
+      view: 'عرض',
+      add: 'إضافة',
+      update: 'تحديث',
+      search: 'بحث',
+      filter: 'تصفية',
+      export: 'تصدير',
+      import: 'استيراد',
+      to: 'إلى'
+    }
+  }
+}
+
+function getTranslation(obj, path) {
+  return path.split('.').reduce((acc, part) => acc && acc[part], obj)
+}
+
+export function useI18n() {
+  const settingsStore = useSettingsStore()
+  
+  function t(key) {
+    
+    const currentValue = getTranslation(translations[settingsStore.currentLanguage], key)
+    if (currentValue) return currentValue
+    
+    // Fallback to English
+    const englishValue = getTranslation(translations.en, key)
+    if (englishValue) return englishValue
+    
+    // Return key if no translation found
+    return key
+  }
+
+  const currentLanguage = computed(() => settingsStore.currentLanguage)
+  
+  return {
+    t,
+    currentLanguage
+  }
+}
